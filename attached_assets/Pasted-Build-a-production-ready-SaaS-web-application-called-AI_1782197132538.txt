@@ -1,0 +1,358 @@
+Build a production-ready SaaS web application called **AI Receptionist** for appointment-based businesses such as salons, spas, beauty clinics, dentists, and restaurants.
+
+The application must be designed as a multi-tenant SaaS platform where each business has its own account, staff, services, appointments, settings, and AI configuration.
+
+Do NOT integrate with any external services directly. Instead, create clean integration interfaces, configuration screens, API abstraction layers, and placeholder adapters that can be connected later.
+
+## Core Concept
+
+The platform acts as an AI receptionist that:
+
+* Answers customer enquiries
+* Books appointments
+* Reschedules appointments
+* Cancels appointments
+* Answers business FAQs
+* Checks availability
+* Sends confirmations
+
+For now, simulate all AI interactions through test interfaces and mock calls.
+
+## Tech Stack
+
+* Next.js 15
+* TypeScript
+* Tailwind CSS
+* Supabase
+* PostgreSQL
+* Server Actions
+* Responsive mobile-first design
+
+## User Roles
+
+### Super Admin
+
+Can:
+
+* Manage all businesses
+* View subscriptions
+* View analytics
+* Manage plans
+* View system logs
+
+### Business Owner
+
+Can:
+
+* Manage business profile
+* Manage services
+* Manage staff
+* Manage appointments
+* Configure AI settings
+* View call history
+* View booking analytics
+
+### Staff
+
+Can:
+
+* View appointments
+* Manage own availability
+* Update bookings
+
+## Database Structure
+
+Create tables for:
+
+### Businesses
+
+* id
+* business_name
+* industry
+* email
+* phone
+* address
+* timezone
+* subscription_plan
+* created_at
+
+### Staff
+
+* id
+* business_id
+* name
+* phone
+* email
+* role
+* working_hours
+
+### Services
+
+* id
+* business_id
+* service_name
+* duration_minutes
+* price
+* description
+
+### Appointments
+
+* id
+* business_id
+* customer_name
+* customer_phone
+* customer_email
+* service_id
+* staff_id
+* appointment_date
+* appointment_time
+* status
+* notes
+
+### Customers
+
+* id
+* business_id
+* name
+* phone
+* email
+* visit_count
+* last_visit
+
+### AI Conversations
+
+* id
+* business_id
+* customer_name
+* customer_phone
+* transcript
+* intent
+* outcome
+* created_at
+
+### Integrations
+
+* id
+* business_id
+* integration_type
+* enabled
+* settings_json
+
+## Dashboard
+
+Business dashboard should show:
+
+* Today's appointments
+* Upcoming appointments
+* Total customers
+* Total bookings
+* AI conversations
+* Missed enquiries
+* Revenue estimate
+* Booking trends
+
+Include charts.
+
+## Calendar System
+
+Create a full calendar interface.
+
+Features:
+
+* Day view
+* Week view
+* Month view
+* Drag-and-drop appointments
+* Staff availability
+* Service durations
+* Booking conflicts prevention
+
+## AI Configuration Module
+
+Business owner can configure:
+
+### Business Information
+
+* Business description
+* Opening hours
+* Address
+* Contact details
+
+### FAQ Knowledge Base
+
+Add/edit FAQs such as:
+
+* Pricing
+* Services
+* Parking
+* Cancellation policy
+
+### AI Personality
+
+Options:
+
+* Professional
+* Friendly
+* Luxury
+* Casual
+
+### AI Instructions
+
+Custom prompt editor.
+
+## Voice AI Integration Layer
+
+Create a separate architecture layer.
+
+Do NOT connect any provider.
+
+Create interfaces:
+
+### SpeechToTextProvider
+
+Methods:
+
+* transcribe()
+
+### LanguageModelProvider
+
+Methods:
+
+* generateResponse()
+
+### TextToSpeechProvider
+
+Methods:
+
+* synthesize()
+
+### TelephonyProvider
+
+Methods:
+
+* answerCall()
+* endCall()
+* transferCall()
+
+Create mock implementations.
+
+## Booking Engine
+
+Create reusable booking service.
+
+Functions:
+
+* checkAvailability()
+* createAppointment()
+* cancelAppointment()
+* rescheduleAppointment()
+* findNextAvailableSlot()
+
+## Integrations Module
+
+Create settings pages and backend interfaces for:
+
+### Booking Systems
+
+* Fresha
+* Booksy
+* Treatwell
+
+### Calendars
+
+* Google Calendar
+* Outlook Calendar
+
+### Messaging
+
+* WhatsApp
+* SMS
+* Email
+
+### Voice Providers
+
+* LiveKit
+* Twilio
+* Telnyx
+
+Do not implement.
+
+Only build:
+
+* UI
+* configuration forms
+* adapter interfaces
+* mock connectors
+
+## Call Simulation Screen
+
+Create a testing page.
+
+User can:
+
+* Type customer request
+* Simulate voice transcript
+* Run AI workflow
+* See booking decisions
+* View generated responses
+
+This should help test the system before connecting real voice services.
+
+## Subscription System
+
+Plans:
+
+Starter
+Growth
+Professional
+
+Include:
+
+* usage tracking
+* limits
+* billing placeholders
+
+No payment gateway integration yet.
+
+## Analytics
+
+Show:
+
+* bookings created
+* appointments cancelled
+* AI conversations
+* booking conversion rate
+* busiest hours
+* most requested services
+
+## UI Requirements
+
+Modern SaaS design.
+
+Similar quality to:
+
+* Linear
+* Stripe Dashboard
+* Notion
+
+Requirements:
+
+* Dark mode
+* Light mode
+* Mobile responsive
+* Fast loading
+* Professional animations
+* Clean typography
+
+## Architecture Requirements
+
+Use:
+
+* Repository pattern
+* Service layer
+* Dependency injection
+* Adapter pattern for integrations
+
+Design the codebase so external services can be connected later without major refactoring.
+
+Generate complete production-ready code with proper folder structure, reusable components, TypeScript types, validation, error handling, loading states, and documentation.

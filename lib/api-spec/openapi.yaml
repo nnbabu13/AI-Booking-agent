@@ -3,20 +3,42 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI Receptionist SaaS API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: businesses
+    description: Business management
+  - name: staff
+    description: Staff management
+  - name: services
+    description: Service management
+  - name: appointments
+    description: Appointment management
+  - name: customers
+    description: Customer management
+  - name: conversations
+    description: AI conversation history
+  - name: integrations
+    description: Integration management
+  - name: ai-config
+    description: AI configuration
+  - name: analytics
+    description: Analytics and reporting
+  - name: subscription
+    description: Subscription management
+  - name: faqs
+    description: FAQ knowledge base
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +46,1603 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ─── Businesses ────────────────────────────────────────────────────────────
+  /businesses:
+    get:
+      operationId: listBusinesses
+      tags: [businesses]
+      summary: List all businesses (super admin)
+      responses:
+        "200":
+          description: List of businesses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Business"
+    post:
+      operationId: createBusiness
+      tags: [businesses]
+      summary: Create a business
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+
+  /businesses/{businessId}:
+    get:
+      operationId: getBusiness
+      tags: [businesses]
+      summary: Get a business
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Business
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+    patch:
+      operationId: updateBusiness
+      tags: [businesses]
+      summary: Update a business
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BusinessUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Business"
+    delete:
+      operationId: deleteBusiness
+      tags: [businesses]
+      summary: Delete a business
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── Staff ─────────────────────────────────────────────────────────────────
+  /businesses/{businessId}/staff:
+    get:
+      operationId: listStaff
+      tags: [staff]
+      summary: List staff for a business
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Staff list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Staff"
+    post:
+      operationId: createStaff
+      tags: [staff]
+      summary: Create a staff member
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StaffInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Staff"
+
+  /businesses/{businessId}/staff/{staffId}:
+    get:
+      operationId: getStaff
+      tags: [staff]
+      summary: Get a staff member
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: staffId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Staff member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Staff"
+    patch:
+      operationId: updateStaff
+      tags: [staff]
+      summary: Update a staff member
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: staffId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StaffUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Staff"
+    delete:
+      operationId: deleteStaff
+      tags: [staff]
+      summary: Delete a staff member
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: staffId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── Services ──────────────────────────────────────────────────────────────
+  /businesses/{businessId}/services:
+    get:
+      operationId: listServices
+      tags: [services]
+      summary: List services for a business
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Services list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+    post:
+      operationId: createService
+      tags: [services]
+      summary: Create a service
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+
+  /businesses/{businessId}/services/{serviceId}:
+    patch:
+      operationId: updateService
+      tags: [services]
+      summary: Update a service
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+    delete:
+      operationId: deleteService
+      tags: [services]
+      summary: Delete a service
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── Appointments ──────────────────────────────────────────────────────────
+  /businesses/{businessId}/appointments:
+    get:
+      operationId: listAppointments
+      tags: [appointments]
+      summary: List appointments
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Appointments list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Appointment"
+    post:
+      operationId: createAppointment
+      tags: [appointments]
+      summary: Create an appointment
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+
+  /businesses/{businessId}/appointments/{appointmentId}:
+    get:
+      operationId: getAppointment
+      tags: [appointments]
+      summary: Get an appointment
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Appointment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+    patch:
+      operationId: updateAppointment
+      tags: [appointments]
+      summary: Update an appointment
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppointmentUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Appointment"
+    delete:
+      operationId: deleteAppointment
+      tags: [appointments]
+      summary: Delete an appointment
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: appointmentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── Customers ─────────────────────────────────────────────────────────────
+  /businesses/{businessId}/customers:
+    get:
+      operationId: listCustomers
+      tags: [customers]
+      summary: List customers
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Customers list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Customer"
+    post:
+      operationId: createCustomer
+      tags: [customers]
+      summary: Create a customer
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  /businesses/{businessId}/customers/{customerId}:
+    get:
+      operationId: getCustomer
+      tags: [customers]
+      summary: Get a customer
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+    patch:
+      operationId: updateCustomer
+      tags: [customers]
+      summary: Update a customer
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  # ─── AI Conversations ──────────────────────────────────────────────────────
+  /businesses/{businessId}/conversations:
+    get:
+      operationId: listConversations
+      tags: [conversations]
+      summary: List AI conversations
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversations list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Conversation"
+    post:
+      operationId: createConversation
+      tags: [conversations]
+      summary: Log an AI conversation
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  /businesses/{businessId}/conversations/{conversationId}:
+    get:
+      operationId: getConversation
+      tags: [conversations]
+      summary: Get a conversation
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+
+  # ─── Integrations ──────────────────────────────────────────────────────────
+  /businesses/{businessId}/integrations:
+    get:
+      operationId: listIntegrations
+      tags: [integrations]
+      summary: List integrations for a business
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Integrations list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Integration"
+    post:
+      operationId: upsertIntegration
+      tags: [integrations]
+      summary: Create or update an integration
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationInput"
+      responses:
+        "200":
+          description: Integration saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+
+  /businesses/{businessId}/integrations/{integrationId}:
+    patch:
+      operationId: updateIntegration
+      tags: [integrations]
+      summary: Update an integration
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: integrationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+
+  # ─── AI Config ─────────────────────────────────────────────────────────────
+  /businesses/{businessId}/ai-config:
+    get:
+      operationId: getAiConfig
+      tags: [ai-config]
+      summary: Get AI configuration
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: AI config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiConfig"
+    put:
+      operationId: upsertAiConfig
+      tags: [ai-config]
+      summary: Create or update AI configuration
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiConfigInput"
+      responses:
+        "200":
+          description: AI config saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiConfig"
+
+  # ─── FAQs ──────────────────────────────────────────────────────────────────
+  /businesses/{businessId}/faqs:
+    get:
+      operationId: listFaqs
+      tags: [faqs]
+      summary: List FAQs
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: FAQ list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Faq"
+    post:
+      operationId: createFaq
+      tags: [faqs]
+      summary: Create a FAQ
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FaqInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Faq"
+
+  /businesses/{businessId}/faqs/{faqId}:
+    patch:
+      operationId: updateFaq
+      tags: [faqs]
+      summary: Update a FAQ
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: faqId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FaqUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Faq"
+    delete:
+      operationId: deleteFaq
+      tags: [faqs]
+      summary: Delete a FAQ
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: faqId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ─── Call Simulation ───────────────────────────────────────────────────────
+  /businesses/{businessId}/simulate:
+    post:
+      operationId: simulateCall
+      tags: [conversations]
+      summary: Simulate an AI call/conversation
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulateCallInput"
+      responses:
+        "200":
+          description: Simulated call result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulateCallResult"
+
+  # ─── Analytics (Wow endpoints) ─────────────────────────────────────────────
+  /businesses/{businessId}/analytics/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [analytics]
+      summary: Get dashboard summary stats
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /businesses/{businessId}/analytics/bookings-trend:
+    get:
+      operationId: getBookingsTrend
+      tags: [analytics]
+      summary: Get bookings trend over time
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Bookings trend
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrendPoint"
+
+  /businesses/{businessId}/analytics/top-services:
+    get:
+      operationId: getTopServices
+      tags: [analytics]
+      summary: Get most requested services
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Top services
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ServiceStat"
+
+  /businesses/{businessId}/analytics/busiest-hours:
+    get:
+      operationId: getBusiestHours
+      tags: [analytics]
+      summary: Get busiest hours of the day
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Busiest hours
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HourStat"
+
+  /businesses/{businessId}/analytics/ai-performance:
+    get:
+      operationId: getAiPerformance
+      tags: [analytics]
+      summary: Get AI conversation performance metrics
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: AI performance stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiPerformance"
+
+  # ─── Subscription ──────────────────────────────────────────────────────────
+  /businesses/{businessId}/subscription:
+    get:
+      operationId: getSubscription
+      tags: [subscription]
+      summary: Get subscription info
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Subscription
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+    patch:
+      operationId: updateSubscription
+      tags: [subscription]
+      summary: Update subscription plan
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  /businesses/{businessId}/subscription/usage:
+    get:
+      operationId: getSubscriptionUsage
+      tags: [subscription]
+      summary: Get usage stats for subscription limits
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Usage stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionUsage"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    # ── Business ──────────────────────────────────────────────────────────────
+    Business:
+      type: object
+      required: [id, businessName, industry, email, timezone, subscriptionPlan, createdAt]
+      properties:
+        id:
+          type: integer
+        businessName:
+          type: string
+        industry:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        timezone:
+          type: string
+        subscriptionPlan:
+          type: string
+          enum: [starter, growth, professional]
+        createdAt:
+          type: string
+
+    BusinessInput:
+      type: object
+      required: [businessName, industry, email, timezone]
+      properties:
+        businessName:
+          type: string
+        industry:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        timezone:
+          type: string
+        subscriptionPlan:
+          type: string
+
+    BusinessUpdate:
+      type: object
+      properties:
+        businessName:
+          type: string
+        industry:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        timezone:
+          type: string
+        subscriptionPlan:
+          type: string
+
+    # ── Staff ─────────────────────────────────────────────────────────────────
+    Staff:
+      type: object
+      required: [id, businessId, name, role, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        role:
+          type: string
+          enum: [owner, manager, staff]
+        workingHours:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    StaffInput:
+      type: object
+      required: [name, role]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        workingHours:
+          type: string
+
+    StaffUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        workingHours:
+          type: string
+
+    # ── Service ───────────────────────────────────────────────────────────────
+    Service:
+      type: object
+      required: [id, businessId, serviceName, durationMinutes, price, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        serviceName:
+          type: string
+        durationMinutes:
+          type: integer
+        price:
+          type: number
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ServiceInput:
+      type: object
+      required: [serviceName, durationMinutes, price]
+      properties:
+        serviceName:
+          type: string
+        durationMinutes:
+          type: integer
+        price:
+          type: number
+        description:
+          type: string
+
+    ServiceUpdate:
+      type: object
+      properties:
+        serviceName:
+          type: string
+        durationMinutes:
+          type: integer
+        price:
+          type: number
+        description:
+          type: string
+
+    # ── Appointment ───────────────────────────────────────────────────────────
+    Appointment:
+      type: object
+      required: [id, businessId, customerName, customerPhone, serviceId, appointmentDate, appointmentTime, status, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        customerName:
+          type: string
+        customerPhone:
+          type: string
+        customerEmail:
+          type: ["string", "null"]
+        serviceId:
+          type: integer
+        staffId:
+          type: ["integer", "null"]
+        appointmentDate:
+          type: string
+        appointmentTime:
+          type: string
+        status:
+          type: string
+          enum: [scheduled, confirmed, completed, cancelled, no_show]
+        notes:
+          type: ["string", "null"]
+        serviceName:
+          type: ["string", "null"]
+        staffName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    AppointmentInput:
+      type: object
+      required: [customerName, customerPhone, serviceId, appointmentDate, appointmentTime]
+      properties:
+        customerName:
+          type: string
+        customerPhone:
+          type: string
+        customerEmail:
+          type: string
+        serviceId:
+          type: integer
+        staffId:
+          type: integer
+        appointmentDate:
+          type: string
+        appointmentTime:
+          type: string
+        status:
+          type: string
+        notes:
+          type: string
+
+    AppointmentUpdate:
+      type: object
+      properties:
+        customerName:
+          type: string
+        customerPhone:
+          type: string
+        customerEmail:
+          type: string
+        serviceId:
+          type: integer
+        staffId:
+          type: integer
+        appointmentDate:
+          type: string
+        appointmentTime:
+          type: string
+        status:
+          type: string
+        notes:
+          type: string
+
+    # ── Customer ──────────────────────────────────────────────────────────────
+    Customer:
+      type: object
+      required: [id, businessId, name, phone, visitCount, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: ["string", "null"]
+        visitCount:
+          type: integer
+        lastVisit:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    CustomerInput:
+      type: object
+      required: [name, phone]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+
+    CustomerUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        visitCount:
+          type: integer
+        lastVisit:
+          type: string
+
+    # ── Conversation ──────────────────────────────────────────────────────────
+    Conversation:
+      type: object
+      required: [id, businessId, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        customerName:
+          type: ["string", "null"]
+        customerPhone:
+          type: ["string", "null"]
+        transcript:
+          type: ["string", "null"]
+        intent:
+          type: ["string", "null"]
+        outcome:
+          type: ["string", "null"]
+          enum: [booked, cancelled, rescheduled, faq_answered, missed, null]
+        createdAt:
+          type: string
+
+    ConversationInput:
+      type: object
+      properties:
+        customerName:
+          type: string
+        customerPhone:
+          type: string
+        transcript:
+          type: string
+        intent:
+          type: string
+        outcome:
+          type: string
+
+    # ── Integration ───────────────────────────────────────────────────────────
+    Integration:
+      type: object
+      required: [id, businessId, integrationType, enabled, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        integrationType:
+          type: string
+        enabled:
+          type: boolean
+        settingsJson:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    IntegrationInput:
+      type: object
+      required: [integrationType, enabled]
+      properties:
+        integrationType:
+          type: string
+        enabled:
+          type: boolean
+        settingsJson:
+          type: string
+
+    IntegrationUpdate:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        settingsJson:
+          type: string
+
+    # ── AI Config ─────────────────────────────────────────────────────────────
+    AiConfig:
+      type: object
+      required: [id, businessId, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        businessDescription:
+          type: ["string", "null"]
+        openingHours:
+          type: ["string", "null"]
+        personality:
+          type: ["string", "null"]
+          enum: [professional, friendly, luxury, casual, null]
+        customInstructions:
+          type: ["string", "null"]
+        greetingMessage:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    AiConfigInput:
+      type: object
+      properties:
+        businessDescription:
+          type: string
+        openingHours:
+          type: string
+        personality:
+          type: string
+        customInstructions:
+          type: string
+        greetingMessage:
+          type: string
+
+    # ── FAQ ───────────────────────────────────────────────────────────────────
+    Faq:
+      type: object
+      required: [id, businessId, question, answer, createdAt]
+      properties:
+        id:
+          type: integer
+        businessId:
+          type: integer
+        question:
+          type: string
+        answer:
+          type: string
+        category:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    FaqInput:
+      type: object
+      required: [question, answer]
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+        category:
+          type: string
+
+    FaqUpdate:
+      type: object
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+        category:
+          type: string
+
+    # ── Call Simulation ───────────────────────────────────────────────────────
+    SimulateCallInput:
+      type: object
+      required: [customerMessage]
+      properties:
+        customerMessage:
+          type: string
+        customerPhone:
+          type: string
+        customerName:
+          type: string
+        mode:
+          type: string
+          enum: [text, voice_transcript]
+
+    SimulateCallResult:
+      type: object
+      required: [aiResponse, intent, outcome]
+      properties:
+        aiResponse:
+          type: string
+        intent:
+          type: string
+        outcome:
+          type: string
+        appointmentCreated:
+          type: boolean
+        appointmentDetails:
+          type: ["object", "null"]
+          properties:
+            customerName:
+              type: string
+            date:
+              type: string
+            time:
+              type: string
+            service:
+              type: string
+        transcript:
+          type: string
+        processingSteps:
+          type: array
+          items:
+            type: object
+            properties:
+              step:
+                type: string
+              result:
+                type: string
+
+    # ── Analytics ─────────────────────────────────────────────────────────────
+    DashboardStats:
+      type: object
+      required: [todayAppointments, upcomingAppointments, totalCustomers, totalBookings, totalConversations, missedEnquiries, revenueEstimate, conversionRate]
+      properties:
+        todayAppointments:
+          type: integer
+        upcomingAppointments:
+          type: integer
+        totalCustomers:
+          type: integer
+        totalBookings:
+          type: integer
+        totalConversations:
+          type: integer
+        missedEnquiries:
+          type: integer
+        revenueEstimate:
+          type: number
+        conversionRate:
+          type: number
+        cancelledToday:
+          type: integer
+        completedToday:
+          type: integer
+
+    TrendPoint:
+      type: object
+      required: [date, count]
+      properties:
+        date:
+          type: string
+        count:
+          type: integer
+
+    ServiceStat:
+      type: object
+      required: [serviceId, serviceName, count, revenue]
+      properties:
+        serviceId:
+          type: integer
+        serviceName:
+          type: string
+        count:
+          type: integer
+        revenue:
+          type: number
+
+    HourStat:
+      type: object
+      required: [hour, count]
+      properties:
+        hour:
+          type: integer
+        count:
+          type: integer
+
+    AiPerformance:
+      type: object
+      required: [totalConversations, successfulBookings, conversionRate, avgResponseTime, intentBreakdown]
+      properties:
+        totalConversations:
+          type: integer
+        successfulBookings:
+          type: integer
+        conversionRate:
+          type: number
+        avgResponseTime:
+          type: number
+        intentBreakdown:
+          type: array
+          items:
+            type: object
+            properties:
+              intent:
+                type: string
+              count:
+                type: integer
+
+    # ── Subscription ──────────────────────────────────────────────────────────
+    Subscription:
+      type: object
+      required: [businessId, plan, status]
+      properties:
+        businessId:
+          type: integer
+        plan:
+          type: string
+          enum: [starter, growth, professional]
+        status:
+          type: string
+          enum: [active, trialing, cancelled, past_due]
+        currentPeriodEnd:
+          type: ["string", "null"]
+        features:
+          type: array
+          items:
+            type: string
+
+    SubscriptionUpdate:
+      type: object
+      required: [plan]
+      properties:
+        plan:
+          type: string
+
+    SubscriptionUsage:
+      type: object
+      required: [businessId, plan, appointmentsUsed, appointmentsLimit, conversationsUsed, conversationsLimit, staffUsed, staffLimit]
+      properties:
+        businessId:
+          type: integer
+        plan:
+          type: string
+        appointmentsUsed:
+          type: integer
+        appointmentsLimit:
+          type: integer
+        conversationsUsed:
+          type: integer
+        conversationsLimit:
+          type: integer
+        staffUsed:
+          type: integer
+        staffLimit:
+          type: integer
