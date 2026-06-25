@@ -963,6 +963,47 @@ paths:
               schema:
                 $ref: "#/components/schemas/AiPerformance"
 
+  # ─── Availability & Calendar Events ───────────────────────────────────────
+  /businesses/{businessId}/availability:
+    get:
+      operationId: getAvailability
+      tags: [appointments]
+      summary: Get available time slots for a date, checking internal appointments and Google Calendar
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Available slots
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvailabilityResult"
+
+  /businesses/{businessId}/calendar-events:
+    get:
+      operationId: getCalendarEvents
+      tags: [appointments]
+      summary: Get synced Google Calendar events for the week
+      parameters:
+        - name: businessId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Calendar events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CalendarEvent"
+
   # ─── Subscription ──────────────────────────────────────────────────────────
   /businesses/{businessId}/subscription:
     get:
